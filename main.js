@@ -1,6 +1,8 @@
 import { CONTACT, FOOTBALL, PLACINGS } from './data.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, wide = matchMedia('(min-width:900px)'), draft = /^(localhost|127\.0\.0\.1)$|\.ts\.net$/.test(location.hostname), sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+let reduce = motion.matches;
+const wide = matchMedia('(min-width:900px)'), draft = /^(localhost|127\.0\.0\.1)$|\.ts\.net$/.test(location.hostname), sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
 
 /* Content */
 $('#places').innerHTML = PLACINGS.filter(p => p.place || draft).map((p, i) => `<li style="--i:${i}" class="${p.place ? '' : 'todo'}"><strong>${p.place || '?'}</strong><div><b>${p.what}</b><p>${p.more} ${p.place ? `<a href="${p.src[1]}">${p.src[0]}</a>` : 'Tell me your placement. Only you see this line.'}</p></div></li>`).join('');
@@ -15,10 +17,40 @@ $('.words').innerHTML = $('.words').textContent.split(' ').map(w => `<span>${w}<
 
 /* Product screens play while they are on screen */
 const scenes = {
-  async provenance(el, live) { while (live()) { await sleep(1300); el.classList.add('hit'); const t0 = performance.now(), cells = $$('td[data-k]', el).filter(c => B[c.dataset.k]); await new Promise(r => (function f(n) { const g = reduce ? 1 : clamp((n - t0 - 200) / 1100), e = 1 - (1 - g) ** 3; cells.forEach(c => { const a = +c.dataset.v; c.textContent = (a + (B[c.dataset.k] - a) * e).toFixed(1); }); g < 1 ? requestAnimationFrame(f) : r(); })(t0)); if (reduce) return; await sleep(4200); el.classList.remove('hit'); cells.forEach(c => c.textContent = (+c.dataset.v).toFixed(1)); } },
-  async datalien(el, live) { const q = '184 Willow Bend Lane', t = $('#typed'); while (live()) { t.textContent = ''; el.classList.remove('got'); await sleep(900); for (const c of q) { t.textContent += c; await sleep(48 + Math.random() * 50); } await sleep(250); el.classList.add('got'); if (reduce) return; await sleep(5600); } },
+  async provenance(el, live) { while (live()) { await sleep(1300); if (!live()) return; el.classList.add('hit'); const t0 = performance.now(), cells = $$('td[data-k]', el).filter(c => B[c.dataset.k]); await new Promise(r => (function f(n) { if (!live()) return r(); const g = reduce ? 1 : clamp((n - t0 - 200) / 1100), e = 1 - (1 - g) ** 3; cells.forEach(c => { const a = +c.dataset.v; c.textContent = (a + (B[c.dataset.k] - a) * e).toFixed(1); }); g < 1 ? requestAnimationFrame(f) : r(); })(t0)); if (reduce) return; await sleep(4200); if (!live()) return; el.classList.remove('hit'); cells.forEach(c => c.textContent = (+c.dataset.v).toFixed(1)); } },
+  async datalien(el, live) { const q = '184 Willow Bend Lane', t = $('#typed'); while (live()) { t.textContent = ''; el.classList.remove('got'); await sleep(900); for (const c of q) { if (!live()) return; t.textContent += c; await sleep(48 + Math.random() * 50); } await sleep(250); if (!live()) return; el.classList.add('got'); if (reduce) return; await sleep(5600); } },
 };
-const io = new IntersectionObserver(es => es.forEach(({ target: el, isIntersecting: on }) => { el._on = on; if (!on) return; el.classList.add('on'); const f = scenes[el.id]; if (f && !el._busy) { el._busy = true; f(el, () => el._on).finally(() => { el._busy = false; }); } }), { threshold: .3 }); $$('.job,.awards').forEach(j => io.observe(j));
+function play(el) {
+  const scene = scenes[el.id];
+  if (!scene || !el._on || el._running) return;
+  if (reduce) {
+    if (el.id === 'provenance') {
+      el.classList.add('hit');
+      $$('td[data-k]', el).forEach(c => { if (B[c.dataset.k]) c.textContent = B[c.dataset.k].toFixed(1); });
+    } else {
+      $('#typed').textContent = '184 Willow Bend Lane';
+      el.classList.add('got');
+    }
+    return;
+  }
+  const run = el._running = {};
+  scene(el, () => el._running === run).finally(() => {
+    if (el._running === run) el._running = null;
+  });
+}
+const io = new IntersectionObserver(entries => entries.forEach(({target: el, isIntersecting: on}) => {
+  el._on = on;
+  if (!on) { el._running = null; return; }
+  el.classList.add('on');
+  play(el);
+}), { threshold: .3 });
+$$('.job,.awards').forEach(j => io.observe(j));
+motion.addEventListener('change', () => {
+  reduce = motion.matches;
+  sheet.style.removeProperty('--k');
+  words.forEach(w => w.style.removeProperty('--l'));
+  $$('.job').forEach(el => { el._running = null; play(el); });
+});
 
 /* Moving light */
 const FS = `precision highp float;uniform vec2 r,m;uniform float t,n;
