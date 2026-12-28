@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prahaas Nukala</title>
+<meta name="claude:search" content="Personal website of Prahaas Nukala, founding engineer at Provenance and creator of Title Search and DataLien. Moving blue light, animated product screens, CES, science fair placings, a portrait and football. Portfolio, resume, about me page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prahaas Nukala is the founding engineer at Provenance and the creator of Title Search and DataLien.">
+<meta name="theme-color" content="#0b2a7a">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to content</a>
+<main>
+<section class="hero" id="top"><div class="sheet">
+  <canvas class="light" data-look="day" aria-hidden="true"></canvas>
+  <header><a href="#top">Prahaas Nukala</a><nav aria-label="Main"><a href="#work">Work</a><a href="#ces">CES</a><a href="#awards">Awards</a><a href="#football">Football</a><a href="#now">Now</a></nav></header>
+  <div class="intro">
+    <p>Founding engineer at Provenance.<br>I created Title Search and DataLien.</p>
+    <p>Youngest ever exhibitor at CES.<br>High school in North Carolina.</p>
+  </div>
+  <h1><span class="rise"><i>Prahaas</i></span> <span class="rise"><i>Nukala</i></span></h1>
+</div></section>
+
+<div class="work" id="work">
+<article class="job" id="provenance">
+  <div class="say"><h2>Provenance</h2><p class="role">Founding engineer</p><p>One bad cell can move the price of a whole deal. Provenance reads every new version of the model, shows what changed and what it moved, and ties each number to its page.</p><a class="btn" href="https://www.provenancexl.com">Visit Provenance</a></div>
+  <div class="scene green"><div class="win model"><div class="bar"><b>Model, version 2</b><span class="flag">1 change, 7 cells moved</span></div><table id="model"></table></div></div>
+</article>
+<article class="job" id="title-search">
+  <div class="say"><h2>Title Search</h2><p class="role">Creator</p><p>Before a house sells, someone traces everyone who ever owned it. Title Search pulls the county records, reads every page and builds that chain, with the book and page behind each line.</p><a class="btn" href="https://cleartitlelien.com">Visit Title Search</a></div>
+  <div class="scene sand"><div class="win chain"><div class="bar"><b>Chain of title</b><span>Sample property</span></div><ol id="chain"></ol></div></div>
+</article>
+<article class="job" id="datalien">
+  <div class="say"><h2>DataLien</h2><p class="role">Creator</p><p>Title companies sit on decades of old policies, deeds and plats. DataLien finds the right one by address, parcel or name, and opens it to the exact page.</p><a class="btn" href="https://datalien.ai">Visit DataLien</a></div>
+  <div class="scene blue"><div class="win find"><div class="field"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 4 4"/></svg><span id="typed"></span></div><ul id="hits"></ul><div class="page" aria-hidden="true"><b>Owner’s policy</b><i></i><i></i><i></i><i class="hot"></i><i></i><i></i></div></div></div>
+</article>
+</div>
+
+<section class="ces" id="ces"><div class="pin"><canvas class="light" data-look="night" aria-hidden="true"></canvas>
+  <h2 class="words">Youngest ever exhibitor at CES</h2>
+  <p>I took Attentia, the driver-safety camera my team built, to Las Vegas in January 2026. <a href="https://incabin.com/profile/prahaas-nukala/">InCabin</a> lists me as the youngest exhibitor at CES.</p>
+</div></section>
+
+<section class="awards" id="awards"><h2>Awards</h2><ul id="places"></ul></section>
+
+<section class="me" id="me"><figure><img src="assets/me.webp" width="500" height="500" alt="Prahaas Nukala"></figure><div><h2>Hi, I’m Prahaas</h2><p>I sold my first websites at eleven, to businesses in my town. I’ve been building ever since. I presented our distracted-driving research at MIT in 2025, gave a technical talk at <a href="https://incabin.com/blog/context-matters-in-driver-monitoring/">InCabin USA</a> in 2026, and <a href="https://www.cbs17.com/news/local-news/wake-county-news/wake-county-teenagers-working-on-ai-device-to-combat-distracted-driving/">CBS 17</a> put my first prototype on the evening news.</p></div></section>
+
+<section class="ball" id="football"><h2>Football</h2><p>Varsity linebacker and captain.</p><div class="shots" id="shots"></div></section>
+
+<section class="now" id="now"><h2>Right now</h2><div><p id="time"></p><dl>
+  <div><dt>Provenance</dt><dd>Founding engineer</dd></div>
+  <div><dt><a href="https://app.prahaasnukala.com">Filing</a></dt><dd>Answers from public insurance rate filings, with the original page</dd></div>
+  <div><dt>Orlo</dt><dd>Front-desk software for eye clinics, in private testing</dd></div>
+</dl></div></section>
+
+<section class="end" id="end"><canvas class="light" data-look="day" aria-hidden="true"></canvas><h2>Say hi</h2><p><a class="btn" id="mail" hidden></a><a class="btn" href="https://www.linkedin.com/in/prahaas-nukala-98a13b2ab/">Message me on LinkedIn</a><a class="btn clear" href="https://github.com/Prahaasn">See my code on GitHub</a></p></section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
